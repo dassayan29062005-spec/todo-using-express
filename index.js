@@ -22,21 +22,24 @@ app.post('/todos',(req,res)=>{
     })
 });
 
-app.delete('/todos',(req,res)=>{
-    const itemdel= req.body.item;
-    list.find((elem,index)=>{
-        if(itemdel===elem){
-            list.splice(index,1);
-        }
+app.delete('/todos/:id',(req,res)=>{
+    const id=parseInt(req.params.id);
+   if(id<1 || id>list.length){
+        return res.status(400).send("Id not found");
+    }
+       list.splice(id-1,1);
 
-    });
-    res.status(200).send(req.body.item);
+    
+    res.status(200).json({
+        message:"deleted",
+        data:list
+    })
 });
 
 app.put('/todos/:id',(req,res)=>{
     const id = parseInt( req.params.id);
     const item=req.body.item;
-    if(id<1 || id>=list.length){
+    if(id<1 || id>list.length){
         return res.status(400).send("Id not found");
     }
     list[id-1]=item;
