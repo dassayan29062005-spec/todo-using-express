@@ -1,90 +1,43 @@
-Todo API ( Express)
+Todo API (Express.js) – Short README
+📌 Overview
 
-A simple REST API built using Express.js to manage a list of todos.
+This is a simple RESTful Todo API built using Node.js and Express.js.
+It supports basic CRUD operations (Create, Read, Update, Delete) using an in-memory JavaScript array.
 
-## Features
-Get all todo
-Add a new todo
-Update a todo by Id
-Delete a todo from list
-
-## Tech Stack
-
+⚙️ Tech Stack
+Node.js
 Express.js
-
-📂 Project Setup
-1️⃣ Install dependencies
+JSON (request/response format)
+🚀 Setup Instructions
 npm install express
-2️⃣ Run server
-node app.js
-🌐 Server
+node index.js
+🌐 Base URL
 http://localhost:8082
 📌 API Endpoints
-🔹 1. Home Route
-GET/
-
-Response:
-
-Home page!!
-🔹 2. Get all todos
+🔹 Get all todos
 GET /todos
-
-Response:
-
-sayan,Arijit,messi
-🔹 3. Add new todo
+🔹 Add todo
 POST /todos
 
-Body (JSON):
+Body:
 
 {
-  "item": "ronaldo"
+  "item": "task name"
 }
-
-Response:
-{
-  "message": "task added"
-}
-🔹 4. Delete a todo
-DELETE /todos
-
-Body (JSON):
-{
-  "item": "sayan"
-}
-
-Response:
-
-sayan
-🔹 5. Update todo by ID
+🔹 Update todo
 PUT /todos/:id
 
-Examples:
-
-PUT /todos/1
-Body (JSON):
+Body:
 
 {
-  "item": "updated name"
+  "item": "updated task"
 }
+🔹 Delete todo
+DELETE /todos/:id
+📌 Notes
+Data is stored in memory (array)
+ID is based on array index + 1
+Data resets when server restarts
+👨‍💻 Author
 
-Response:
-
-{
-  "data": ["updated name","Arijit","messi"],
-  "message": "data updated"
-}
-⚠️ Notes
-ID starts from 1 (not 0)
-Data is stored in memory (array), so:
-Server restart → data lost
-No database used
-🧠 Improvements (Future Scope)
-
-Add validation
-Use unique IDs instead of index
-Better error handling
-
-
-## Author
 Sayan
